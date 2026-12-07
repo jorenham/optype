@@ -12,7 +12,7 @@ if sys.version_info >= (3, 13):
 else:
     from typing_extensions import TypeVar
 
-__all__ = "AnyArray", "AnyObject", "AnyValue", "Array", "Object", "_Value"
+__all__ = "AnyArray", "AnyObject", "AnyValue", "Array", "Object", "Value", "_Value"
 
 
 def __dir__() -> tuple[str, ...]:
