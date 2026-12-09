@@ -640,7 +640,7 @@ type = [
 requires-dist = [
     { name = "beartype", marker = "extra == 'beartype'", specifier = ">=0.23.1,<1" },
     { name = "numpy", marker = "extra == 'numpy'", specifier = ">=2.0,<2.8" },
-    { name = "numpy-typing-compat", marker = "extra == 'numpy'", specifier = ">=20260602.2.0,<20260603" },
+    { name = "numpy-typing-compat", marker = "extra == 'numpy'", specifier = ">=20260602.2.0,<20261210" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'", specifier = ">=4.10" },
 ]
 provides-extras = ["beartype", "numpy"]

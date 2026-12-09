@@ -38,7 +38,7 @@ def _check_numpy_typing_compat() -> None:
         v_req = f"{_NPTC_BUILD}.{v_major}.{v_minor}"
 
         oh_no_an_import_error = (
-            f"The installed version of 'optype-numpy-compat' ({nptc.__version__}) is "
+            f"The installed version of 'numpy-typing-compat' ({nptc.__version__}) is "
             f"unsupported. Please upgrade to {v_req}."
         )
         raise ImportError(oh_no_an_import_error)
