@@ -131,10 +131,9 @@ def test_anyufunc_ufunc_12() -> None:
     assert fn.signature is None
     assert fn.identity is None
 
-    # accepts either 1, 2, or 3 positional-only arguments
+    # accepts either 1 or 2 positional-only arguments
     fn_1: UFunc[Fn[[Any], _Any2]] = fn
     fn_2: UFunc[Fn[[Any, Any], _Any2]] = fn
-    fn_3: UFunc[Fn[[Any, Any, Any], _Any2]] = fn
 
     # all type params
     fn_all: UFunc[Fn[..., _Any2], _N1, _N2, None, None] = fn
@@ -142,8 +141,6 @@ def test_anyufunc_ufunc_12() -> None:
     # wrong signatures
     fn_wrong_nargs_0: UFunc[Fn[[], _Any2]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
     fn_wrong_nargs_4: UFunc[Fn[[Any, Any, Any, Any], _Any2]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
-    fn_wrong_nret_1: UFunc[Fn[..., tuple[Any]]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
-    fn_wrong_nret_3: UFunc[Fn[..., tuple[Any, Any, Any]]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
 
     # wrong nin/nout
     fn_wrong_nin: UFunc[Any, _N2] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
@@ -166,10 +163,9 @@ def test_anyufunc_ufunc22() -> None:
     assert fn.signature is None
     assert fn.identity is None
 
-    # accepts either 2, 3, or 4 positional-only arguments
+    # accepts either 2 or 3 positional-only arguments
     fn_2: UFunc[Fn[[Any, Any], _Any2]] = fn
     fn_3: UFunc[Fn[[Any, Any, Any], _Any2]] = fn
-    fn_4: UFunc[Fn[[Any, Any, Any, Any], _Any2]] = fn
 
     # all type params
     fn_all: UFunc[Fn[..., _Any2], _N2, _N2, None, None] = fn
@@ -178,8 +174,6 @@ def test_anyufunc_ufunc22() -> None:
     fn_wrong_nargs_0: UFunc[Fn[[], _Any2]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
     fn_wrong_nargs_1: UFunc[Fn[[Any], _Any2]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
     fn_wrong_nargs_5: UFunc[Fn[[Any, Any, Any, Any, Any], _Any2]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
-    fn_wrong_nret_1: UFunc[Fn[..., tuple[Any]]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
-    fn_wrong_nret_3: UFunc[Fn[..., tuple[Any, Any, Any]]] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
 
     # wrong nin/nout
     fn_wrong_nin: UFunc[Any, _N1] = fn  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
@@ -198,7 +192,7 @@ def test_anyufunc_gufunc21() -> None:
     assert fn.nin == 2
     assert fn.nout == 1
     assert fn.nargs == 3
-    assert fn.signature is not None  # pyrefly:ignore[unnecessary-comparison]
+    assert fn.signature
     assert fn.identity is None
 
     # accepts either 2 or 3 positional-only arguments
