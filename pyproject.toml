@@ -75,7 +75,7 @@ extra = [
 ]
 doc = [
   # https://github.com/zensical/zensical/issues/735
-  "zensical==0.1.3",
+  "zensical==0.1.5",
   "pygments==2.21.0",
 ]
 lint = [
@@ -95,8 +95,8 @@ test = [
 type = [
   { include-group = "extra" },
   { include-group = "test" },
-  "pyrefly==1.5.0",
-  "ty==0.0.112",
+  "pyrefly==1.5.2",
+  "ty==1.1.0",
 ]
 dev = [
   { include-group = "extra" },
