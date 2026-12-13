@@ -5,7 +5,7 @@ See Also:
     - https://docs.python.org/3/library/string.html
 """
 
-from typing import Final, Literal as L  # ruff: ignore[camelcase-imported-as-acronym]
+from typing import Final, Literal as L  # ruff: ignore[camel-case-imported-as-acronym]
 
 __all__ = (
     "DIGITS",

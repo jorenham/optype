@@ -1,7 +1,7 @@
 import sys
 import types
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import (  # ruff: ignore[camelcase-imported-as-acronym]
+from typing import (  # ruff: ignore[camel-case-imported-as-acronym]
     Any,
     Literal as L,
     Protocol,

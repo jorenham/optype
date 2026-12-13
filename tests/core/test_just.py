@@ -10,8 +10,8 @@ import optype as op
 
 # fmt: off
 class A: ...
-class B(A): ...  # ruff: ignore[blank-lines-top-level]
-class C(B): ...  # ruff: ignore[blank-lines-top-level]
+class B(A): ...  # ruff: ignore[missing-blank-lines-before-top-level-definition]
+class C(B): ...  # ruff: ignore[missing-blank-lines-before-top-level-definition]
 # fmt: on
 
 
@@ -29,7 +29,7 @@ class C(B): ...  # ruff: ignore[blank-lines-top-level]
 def test_just_sub_meta(just_cls: type, cls: type) -> None:
     obj = cls.today() if cls is dt.date else cls()
     assert isinstance(obj, just_cls)
-    assert not isinstance(bool(), just_cls)  # ruff: ignore[native-literals]
+    assert not isinstance(bool(), just_cls)  # ruff: ignore[unnecessary-literal-constructor]
     assert not isinstance(cls, just_cls)
 
     assert issubclass(cls, just_cls)

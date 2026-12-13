@@ -50,7 +50,7 @@ def assert_type[T](val: T, typ: Any, /) -> T:
 
 
 @final
-class assert_subtype:  # ruff: ignore[invalid-class-name]
+class assert_subtype:  # ruff: ignore[non-camel-case-class-name]
     @classmethod
     def __class_getitem__(cls, typ: object, /) -> Callable[[object], Self]:
         def assert_subtype(val: object, /) -> Self:

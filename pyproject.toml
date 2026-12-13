@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.13.0,<0.14"]
+requires = ["uv_build>=0.13.5,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -75,19 +75,19 @@ extra = [
 ]
 doc = [
   # https://github.com/zensical/zensical/issues/735
-  "zensical==0.1.5",
+  "zensical==0.1.6",
   "pygments==2.21.0",
 ]
 lint = [
-  "dprint-py==0.65.0.0",
-  "ruff==0.17.6",
+  "dprint-py==0.67.1.0",
+  "ruff==0.17.7",
   "sp-repo-review[cli]==2026.8.14",
 ]
 test = [
   { include-group = "extra" },
-  "beartype>=0.23.0",
-  "pytest>=9.1.1",
-  "pytest-xdist>=3.8.0",
+  "beartype>=0.23.1",
+  "pytest>=9.2.0",
+  "pytest-xdist>=3.9.0",
   "typing-extensions>=4.16.0",
   "basedpyright==1.40.2",
   "mypy[faster-cache]==2.4.1",
@@ -95,8 +95,8 @@ test = [
 type = [
   { include-group = "extra" },
   { include-group = "test" },
-  "pyrefly==1.5.2",
-  "ty==1.1.0",
+  "pyrefly==1.5.3",
+  "ty==1.4.0",
 ]
 dev = [
   { include-group = "extra" },
@@ -242,8 +242,8 @@ ignore = [
   "CPY", # flake8-copyright
   "FIX", # flake8-fixme
   "D", # pydocstyle
-  "docstring-missing-returns", # pydoclint
-  "raise-vanilla-args", # tryceratops
+  "missing-docstring-returns-section", # pydoclint
+  "raise-exception-with-message", # tryceratops
   "non-empty-init-module", # ruff
 ]
 

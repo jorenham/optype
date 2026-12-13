@@ -173,7 +173,7 @@ def _candidate(
         if gap:
             match param.kind:
                 case Parameter.POSITIONAL_OR_KEYWORD:
-                    param = param.replace(kind=Parameter.KEYWORD_ONLY)  # ruff: ignore[redefined-loop-name]
+                    param = param.replace(kind=Parameter.KEYWORD_ONLY)  # ruff: ignore[redefined-for-or-with-target]
                 case Parameter.POSITIONAL_ONLY | Parameter.VAR_POSITIONAL:
                     return None
                 case _:
@@ -222,7 +222,7 @@ def _accepts(func: AnyFunc, n: int) -> bool:
     spies = [SpyObject() for _ in range(n)]
     try:
         func(*spies)
-    except (Fork, Exception, SystemExit) as exc:  # ruff: ignore[blind-except]
+    except (Fork, Exception, SystemExit) as exc:  # ruff: ignore[catch-exception-or-base-exception]
         # a wrong-arity `TypeError` is raised before the body runs, leaving the spies
         # untouched; a touched spy or any other error (or exit) means the body ran
         if type(exc) is TypeError:

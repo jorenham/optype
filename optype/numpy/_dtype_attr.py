@@ -1,5 +1,5 @@
 # ruff: file-ignore[snake-case-type-alias]
-from typing import Literal as L  # ruff: ignore[camelcase-imported-as-acronym]
+from typing import Literal as L  # ruff: ignore[camel-case-imported-as-acronym]
 
 ###
 

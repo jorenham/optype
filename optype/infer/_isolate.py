@@ -1,6 +1,6 @@
 """Run inference under a timeout, in a forked subprocess where one is available."""
 
-# ruff: file-ignore[blind-except, docstring-missing-exception]
+# ruff: file-ignore[catch-exception-or-base-exception, undocumented-raised-exception]
 
 import faulthandler
 import gc

@@ -342,7 +342,7 @@ UNARY_CASES: list[tuple[Callable[[Any], Any], str]] = [
     (lambda x: x.spam(1), "[R](x: Has['spam', (Literal[1]) -> +R]) -> R"),
     (_call_attr, "(x: Has['spam', () -> object]) -> None"),
     (lambda x: x.__wibble__, "[R](x: Has['__wibble__', +R]) -> R"),
-    (lambda x: getattr(x, "spam"), "[R](x: Has['spam', +R]) -> R"),  # ruff: ignore[get-attr-with-constant]
+    (lambda x: getattr(x, "spam"), "[R](x: Has['spam', +R]) -> R"),  # ruff: ignore[getattr-with-constant]
     (lambda x: x.spam.ham, "[R](x: Has['spam', +Has['ham', +R]]) -> R"),
     # distinct attributes get distinct typevars; repeated reads share one
     (
@@ -437,7 +437,7 @@ BINARY_CASES: list[tuple[Callable[[Any, Any], Any], str]] = [
         lambda xs, key: sorted(xs, key=key),
         "[T, R](xs: CanIter[CanNext[R]], key: (R) -> T & CanLt[T, CanBool]) -> list[R]",
     ),
-    (lambda x, y: x, "[T](x: T, y: object) -> T"),  # ruff: ignore[unused-lambda-argument]
+    (lambda x, y: x, "[T](x: T, y: object) -> T"),  # ruff: ignore[unused-lambda-parameter]
     (lambda x, y: (type(x), type(y)), "[T, U](x: T, y: U) -> tuple[type[T], type[U]]"),
     (
         lambda x, y: y + type(x)(),
@@ -755,7 +755,7 @@ DEFAULT_CASES: list[tuple[Callable[..., Any], str]] = [
 ]
 
 
-def _self_return(x: Any) -> Any:  # ruff: ignore[unused-function-argument]
+def _self_return(x: Any) -> Any:  # ruff: ignore[unused-function-parameter]
     return _self_return
 
 
@@ -784,7 +784,7 @@ FUNCTION_CASES: list[tuple[Callable[..., Any], str]] = [
     # and renders in signature syntax; its parameter spies are named like parameters
     (lambda x: lambda y: (x, y), "[T, U](x: T) -> (y: U) -> tuple[T, U]"),
     (lambda x: lambda: x, "[T](x: T) -> () -> T"),
-    (lambda x: lambda y: y, "[T](x: object) -> (y: T) -> T"),  # ruff: ignore[unused-lambda-argument]
+    (lambda x: lambda y: y, "[T](x: object) -> (y: T) -> T"),  # ruff: ignore[unused-lambda-parameter]
     (lambda x: lambda *, y: (x, y), "[T, U](x: T) -> (*, y: U) -> tuple[T, U]"),
     (lambda x: lambda y=1: (x, y), "[T, U](x: T) -> (y: U = 1) -> tuple[T, U]"),
     # ...except for a positional-only parameter, which renders without its name
@@ -811,7 +811,7 @@ FUNCTION_CASES: list[tuple[Callable[..., Any], str]] = [
         "[T, R, R2](f: (T) -> R, g: CanBool & ((T) -> R2), x: T) -> R | R2",
     ),
     (
-        lambda x: lambda y: y.foo,  # ruff: ignore[unused-lambda-argument]
+        lambda x: lambda y: y.foo,  # ruff: ignore[unused-lambda-parameter]
         "[R](x: object) -> (y: Has['foo', +R]) -> R",
     ),
     # a failed inner run rolls back its traces on the closed-over parameter, so
@@ -894,7 +894,7 @@ FUNCTION_CASES: list[tuple[Callable[..., Any], str]] = [
     # a function within a returned container is explored as well, but a set member
     # must stay hashable, so it is left as-is
     (
-        lambda x: (lambda y: y, 1),  # ruff: ignore[unused-lambda-argument]
+        lambda x: (lambda y: y, 1),  # ruff: ignore[unused-lambda-parameter]
         "[T](x: object) -> tuple[(y: T) -> T, Literal[1]]",
     ),
     (lambda x: [lambda: x], "[T](x: T) -> list[() -> T]"),
@@ -923,7 +923,7 @@ FUNCTION_CASES: list[tuple[Callable[..., Any], str]] = [
     # as do variadic parameters
     (_self_return, "(x: object) -> FunctionType"),
     (_fn_factory, "(n: object) -> () -> FunctionType"),
-    (lambda x: lambda *args: x, "(x: object) -> FunctionType"),  # ruff: ignore[unused-lambda-argument]
+    (lambda x: lambda *args: x, "(x: object) -> FunctionType"),  # ruff: ignore[unused-lambda-parameter]
 ]
 
 
@@ -1203,11 +1203,11 @@ async def _make_async_inner(x: Any) -> Any:  # ruff: ignore[unused-async]
     return inner
 
 
-def _ping(x: Any) -> Any:  # ruff: ignore[unused-function-argument]
+def _ping(x: Any) -> Any:  # ruff: ignore[unused-function-parameter]
     return _pong
 
 
-def _pong(x: Any) -> Any:  # ruff: ignore[unused-function-argument]
+def _pong(x: Any) -> Any:  # ruff: ignore[unused-function-parameter]
     return _ping
 
 
@@ -1923,7 +1923,7 @@ def test_rich_return_chains_terminate() -> None:
     # #734: a deep return chain used to blow up into millions of trace items
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", InferWarning)
-        scanner = infer(getattr(re, "Scanner"))  # ruff: ignore[get-attr-with-constant]
+        scanner = infer(getattr(re, "Scanner"))  # ruff: ignore[getattr-with-constant]
         matches = infer(difflib.get_close_matches)
     assert scanner.splitlines()[-1].endswith("-> re.Scanner")
     lines = matches.splitlines()
@@ -2108,13 +2108,13 @@ def test_infer_backend() -> None:
 @pytest.mark.skipif(sys.version_info < (3, 14), reason="requires Python 3.14+")
 def test_infer_template_strings() -> None:
     # a t-string result is the qualified, non-generic `Template`
-    assert infer(eval("lambda: t''")) == "() -> string.templatelib.Template"  # ruff: ignore[suspicious-eval-usage]
+    assert infer(eval("lambda: t''")) == "() -> string.templatelib.Template"  # ruff: ignore[eval]
 
     # `Interpolation` is generic on its `.value`, tracked through a typevar
-    interp = eval("lambda x: t'{x}'.interpolations[0]")  # ruff: ignore[suspicious-eval-usage]
+    interp = eval("lambda x: t'{x}'.interpolations[0]")  # ruff: ignore[eval]
     assert infer(interp) == "[T](x: T) -> string.templatelib.Interpolation[T]"
 
-    literal = eval("lambda: t'{1}'.interpolations[0]")  # ruff: ignore[suspicious-eval-usage]
+    literal = eval("lambda: t'{1}'.interpolations[0]")  # ruff: ignore[eval]
     assert infer(literal) == "() -> string.templatelib.Interpolation[int]"
 
 
@@ -2349,20 +2349,20 @@ def test_strict_silent_when_complete() -> None:
 def test_unresolvable_deferred_annotations() -> None:
     # deferred annotations that don't resolve must not fail the signature (#768)
     ns: dict[str, Any] = {}
-    exec("def f(x: Undefined = 42) -> Undefined: return x", ns)  # ruff: ignore[exec-builtin]
+    exec("def f(x: Undefined = 42) -> Undefined: return x", ns)  # ruff: ignore[exec]
     assert infer(ns["f"]) == "[T = Literal[42]](x: T = 42) -> T"
 
 
 def test_nonfinite_default_elides() -> None:
     ns: dict[str, Any] = {}
-    exec("def f(x=float('inf')): return x", ns)  # ruff: ignore[exec-builtin]
+    exec("def f(x=float('inf')): return x", ns)  # ruff: ignore[exec]
     assert infer(ns["f"]) == "[T = float](x: T = ...) -> T"
     assert infer(ns["f"], backend="compat") == "def f[T = float](x: T = ...) -> T: ..."
 
 
 def test_unhashable_default_of_returned_function() -> None:
     # a list default is not hashable, which must not stop the unions from forming
-    fn = eval("lambda: (lambda x=[]: x)")  # ruff: ignore[suspicious-eval-usage]
+    fn = eval("lambda: (lambda x=[]: x)")  # ruff: ignore[eval]
     assert infer(fn) == "[T]() -> (x: T = ...) -> T"
     assert infer(fn, backend="compat") == (
         "from typing import Protocol\n\n"
@@ -2503,7 +2503,7 @@ def test_infer_error(func: Any, match: str) -> None:
         infer(func)
 
 
-def _raise_assertion(x: Any) -> None:  # ruff: ignore[unused-function-argument]
+def _raise_assertion(x: Any) -> None:  # ruff: ignore[unused-function-parameter]
     raise AssertionError
 
 

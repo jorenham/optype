@@ -266,7 +266,7 @@ def _explore_func(func: AnyFunc) -> object:
         if any(p.kind in VARIADIC_KINDS for p in params.values()):
             return func  # variadic parameters are not expressible (yet)
         exploration, _ = explore_lenient(func, params)
-    except Exception:  # ruff: ignore[blind-except]  # an unexplorable function stays opaque
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception]  # an unexplorable function stays opaque
         return func
     return FnResult(params, exploration.spies, exploration.fixed, exploration.results)
 
@@ -513,7 +513,7 @@ def _explore_paths[T](  # ruff: ignore[complex-structure, too-many-branches]
             # a forked value the target rejected (e.g. `range`'s zero step); defer
             value_exc = exc
             undo = True
-        except (Exception, SystemExit) as exc:  # ruff: ignore[blind-except]
+        except (Exception, SystemExit) as exc:  # ruff: ignore[catch-exception-or-base-exception]
             # the target rejected these spy values or exited (e.g. `exit()`); skip
             last_exc = exc
             undo = True
@@ -769,7 +769,7 @@ def explore_tuple_params(
         try:
             # a bare run: results aren't re-explored, so no recursion guard is needed
             _explore_paths(func, args, kwds)
-        except Exception:  # ruff: ignore[blind-except, try-except-continue]
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception, try-except-continue]
             continue
         traces = _snapshot(elems)
         # an element skipped by short-circuit isn't traced; check only those that ran

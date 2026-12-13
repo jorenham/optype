@@ -584,7 +584,7 @@ _TYPES_NAMES: dict[type, str] = {
 
 def is_sentinel(x: object, /) -> bool:
     # the getattr works around a pyrefly (1.0.0) bug
-    return sys.version_info >= (3, 15) and isinstance(x, getattr(builtins, "sentinel"))  # ruff: ignore[get-attr-with-constant]
+    return sys.version_info >= (3, 15) and isinstance(x, getattr(builtins, "sentinel"))  # ruff: ignore[getattr-with-constant]
 
 
 def _public_module(cls: type) -> str | None:
