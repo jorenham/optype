@@ -242,8 +242,8 @@ ignore = [
   "CPY", # flake8-copyright
   "FIX", # flake8-fixme
   "D", # pydocstyle
-  "docstring-missing-returns", # pydoclint
-  "raise-vanilla-args", # tryceratops
+  "missing-docstring-returns-section", # pydoclint
+  "raise-exception-with-message", # tryceratops
   "non-empty-init-module", # ruff
 ]
 

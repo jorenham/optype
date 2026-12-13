@@ -1,4 +1,4 @@
-# ruff: file-ignore[undefined-local-with-import-star]
+# ruff: file-ignore[star-import]
 import importlib as _importlib
 import importlib.metadata as _metadata
 

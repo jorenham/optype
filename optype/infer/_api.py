@@ -140,7 +140,7 @@ def infer(
             operation without a matching protocol, or a parameter that requires
             a value that no placeholder can provide; or, with `strict=True`, if
             the function could not be explored exhaustively.
-    """  # ruff: ignore[docstring-extraneous-exception]
+    """  # ruff: ignore[extraneous-docstring-exception]
 
     def render() -> str:
         return _infer_render(func, selectors, strict=strict, backend=backend)

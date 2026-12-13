@@ -25,8 +25,8 @@ def _compat(source: str) -> str:
         last = body[-1]
     assert isinstance(last, ast.Expr)
     namespace: dict[str, object] = {}
-    exec(compile(ast.Module(body[:-1], []), "<expr>", "exec"), namespace)  # ruff: ignore[exec-builtin]
-    func = eval(compile(ast.Expression(last.value), "<expr>", "eval"), namespace)  # ruff: ignore[suspicious-eval-usage]
+    exec(compile(ast.Module(body[:-1], []), "<expr>", "exec"), namespace)  # ruff: ignore[exec]
+    func = eval(compile(ast.Expression(last.value), "<expr>", "eval"), namespace)  # ruff: ignore[eval]
     return infer(func, backend="compat")
 
 
@@ -440,7 +440,7 @@ def test_compat(source: str, expected: str) -> None:
 def test_compat_non_identifier_attr(attr: str) -> None:
     # a non-identifier attribute cannot name a protocol member, so compat rejects it
     # rather than emit unparsable Python; the terse form still renders the fiction
-    func = eval(f"lambda x: getattr(x, {attr!r})")  # ruff: ignore[suspicious-eval-usage]
+    func = eval(f"lambda x: getattr(x, {attr!r})")  # ruff: ignore[eval]
     assert infer(func) == f"[R](x: Has[{attr!r}, +R]) -> R"
     with pytest.raises(InferError):
         infer(func, backend="compat")

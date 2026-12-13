@@ -253,7 +253,7 @@ def test_anyufunc_custom_np() -> None:
     assert fn.nout == 1
     assert fn.nargs == 3
     assert fn.signature is None
-    assert cast(None, fn.identity) is None  # ruff: ignore[runtime-cast-value]
+    assert cast(None, fn.identity) is None  # ruff: ignore[cast-with-unquoted-type]
 
     fn_any: UFunc = fn
 

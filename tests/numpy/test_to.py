@@ -87,7 +87,7 @@ def _id(v: object) -> str:
     _FAMILIES,
     ids=[f[0] for f in _FAMILIES],
 )
-def test_to(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def test_to(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     family: str,
     just_sct: type[np.generic],
     co_target: type[np.generic] | tuple[type, ...],

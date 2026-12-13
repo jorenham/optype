@@ -202,7 +202,7 @@ def test_cli_bdb_start_trace() -> None:
 def test_infer_isolates_native_crash() -> None:
     # a native callable that faults is contained, not a session crash (#738)
     class _Crash:
-        def __call__(self, x: object) -> None:  # ruff: ignore[unused-method-argument]
+        def __call__(self, x: object) -> None:  # ruff: ignore[unused-method-parameter]
             signal.raise_signal(signal.SIGKILL)
 
     with pytest.raises(InferError):
@@ -306,7 +306,7 @@ def test_infer_reports_target_interrupt() -> None:
 def test_infer_isolates_function_native_crash() -> None:
     # gh-763: cython 3 compiles methods to real functions, so a `FunctionType`
     # can fault in native code just like any other callable
-    def crash(x: object) -> None:  # ruff: ignore[unused-function-argument]
+    def crash(x: object) -> None:  # ruff: ignore[unused-function-parameter]
         signal.raise_signal(signal.SIGSEGV)
 
     with pytest.raises(InferError):

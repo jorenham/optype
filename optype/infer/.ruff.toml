@@ -2,7 +2,7 @@ extend = "../../pyproject.toml"
 cache-dir = "../../.ruff_cache"
 
 [lint.per-file-ignores]
-"_cli.py" = ["exec-builtin", "suspicious-eval-usage", "print"]
+"_cli.py" = ["exec", "eval", "print"]
 "_explore.py" = ["too-many-locals"]
 "_render.py" = ["manual-from-import"]
 "_spy.py" = ["non-self-return-type", "too-many-public-methods"]

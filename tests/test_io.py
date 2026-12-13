@@ -1,4 +1,4 @@
-# ruff: file-ignore[invalid-function-name]
+# ruff: file-ignore[non-lowercase-function-name]
 import io
 import os
 import pathlib

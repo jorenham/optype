@@ -99,7 +99,7 @@ def as_mapping(value: object, /) -> Map | None:
     try:
         # not `list(...)`: its length hint would add a `len` requirement to the mapping
         pairs = [pair for pair in value.items()]  # ruff: ignore[unnecessary-comprehension]
-    except Exception:  # ruff: ignore[blind-except]
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception]
         return None
     return Map(type(value), pairs)
 

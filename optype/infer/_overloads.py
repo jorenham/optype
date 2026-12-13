@@ -94,7 +94,7 @@ def resolve_defaults(
         omitted = renderers_of(explore_spies(func, params, omit=defaults), params)
         # the comparison must see every required parameter, regardless of selection
         observed = [r.signature(names) for r in omitted]
-    except Exception:  # ruff: ignore[blind-except]
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception]
         return None
 
     omitted_defaults = _bind_exploration(exploration, defaults)
@@ -110,7 +110,7 @@ def resolve_defaults(
     for name, value in defaults.items():
         try:
             variant = explore_spies(func, params, omit={name})
-        except Exception:  # ruff: ignore[blind-except, try-except-continue]
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception, try-except-continue]
             continue
         overloads += signatures(variant, params, selected, {name: value})
 
@@ -140,7 +140,7 @@ def dispatch_overloads(
         return baseline
     try:
         variant = explore_spies(func, params, absent={param: (name,)})
-    except Exception:  # ruff: ignore[blind-except]
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception]
         return baseline
     widens = absent_verdict(variant, param, name)
     if widens is None:

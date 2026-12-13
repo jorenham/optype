@@ -214,7 +214,7 @@ def get_args(tp: type | object, /) -> tuple[type | object, ...]:
         args: list[object] = []
         for arg in tp.__args__:
             if isinstance(arg, (TypeAliasType, AnnotatedAlias)):
-                arg = _get_alias(arg)  # ruff: ignore[redefined-loop-name]
+                arg = _get_alias(arg)  # ruff: ignore[redefined-for-or-with-target]
             if isinstance(arg, (types.UnionType, UnionAlias, LiteralAlias)):
                 args.extend(get_args(arg))
             else:

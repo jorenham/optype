@@ -46,7 +46,7 @@ def _check_numpy_typing_compat() -> None:
 
 _check_numpy_typing_compat()
 
-# ruff: file-ignore[undefined-local-with-import-star]
+# ruff: file-ignore[star-import]
 from . import (
     _any_array,
     _any_dtype,
