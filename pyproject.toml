@@ -75,12 +75,12 @@ extra = [
 ]
 doc = [
   # https://github.com/zensical/zensical/issues/735
-  "zensical==0.1.6",
+  "zensical==0.1.7",
   "pygments==2.21.0",
 ]
 lint = [
   "dprint-py==0.67.1.0",
-  "ruff==0.17.7",
+  "ruff==0.17.8",
   "sp-repo-review[cli]==2026.8.14",
 ]
 test = [
@@ -90,13 +90,13 @@ test = [
   "pytest-xdist>=3.9.0",
   "typing-extensions>=4.16.0",
   "basedpyright==1.40.2",
-  "mypy[faster-cache]==2.4.1",
+  "mypy[faster-cache]==2.5.0",
 ]
 type = [
   { include-group = "extra" },
   { include-group = "test" },
   "pyrefly==1.5.3",
-  "ty==1.4.0",
+  "ty==1.5.0",
 ]
 dev = [
   { include-group = "extra" },
