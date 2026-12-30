@@ -1,4 +1,4 @@
-from typing import Annotated, get_args, get_origin
+from typing import Annotated, Any, get_args, get_origin
 
 import numpy as np
 import pytest
@@ -115,3 +115,26 @@ def test_to(  # ruff: ignore[too-many-parameters, too-many-positional-parameters
 
     plain = get_args(alias)[0]
     assert is_bearable(value, alias) is (is_bearable(value, plain) and predicate)
+
+
+@pytest.mark.parametrize(
+    ("alias", "yes", "no"),
+    [
+        (onp.to_integer, (np.int64, np.bool), (np.float16,)),
+        (onp.to_floating, (np.longdouble, np.int64, np.bool), (np.complex64,)),
+        (onp.to_complexfloating, (np.clongdouble, np.int64, np.bool), (np.str_,)),
+        (onp.to_float64, (np.float64, np.int64, np.bool), (np.complex64,)),
+        (onp.to_complex128, (np.complex128, np.float64, np.bool), (np.str_,)),
+    ],
+)
+def test_scalar_types(
+    alias: Any,
+    yes: tuple[type, ...],
+    no: tuple[type, ...],
+) -> None:
+    for sctype in yes:
+        assert is_bearable(sctype(1), alias)
+    for sctype in no:
+        assert not is_bearable(sctype(1), alias)
+    for value in (True, 1, 1.0, 1j):
+        assert not is_bearable(value, alias)

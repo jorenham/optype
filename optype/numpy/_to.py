@@ -23,6 +23,9 @@ from ._sequence_nd import SequenceND as SeqND
 from optype._core._just import JustComplex, JustFloat, JustInt
 
 __all__ = [  # ruff: ignore[unsorted-dunder-all]
+    "to_integer", "to_floating", "to_complexfloating",
+    "to_float64", "to_complex128",
+
     "ToScalar",
     "ToArray1D", "ToArrayStrict1D",
     "ToArray2D", "ToArrayStrict2D",
@@ -221,19 +224,18 @@ type _ToStrict4D2[T, SCT: np.generic] = (
 
 ###
 
-# TODO(jorenham): export & document
-# https://github.com/jorenham/optype/issues/373
+# scalar types that can be safely cast to the type in the name
 
-type integer_co = npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
-type floating_co = npc.floating | npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
-type complexfloating_co = npc.number | np.bool  # ruff: ignore[snake-case-type-alias]
+type to_integer = npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
+type to_floating = npc.floating | npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
+type to_complexfloating = npc.number | np.bool  # ruff: ignore[snake-case-type-alias]
 
 # promotion rules with safe casting mode
 type f16_co = npc.floating16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
 type f32_co = npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
 type c64_co = npc.inexact32 | npc.number16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
-type f64_co = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
-type c128_co = npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
+type to_float64 = npc.floating64 | npc.floating32 | npc.floating16 | to_integer  # ruff: ignore[snake-case-type-alias]
+type to_complex128 = npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
 
 ###
 
@@ -270,11 +272,11 @@ type ToBool2D = _To2D2[_PyBool, np.bool]
 type ToBool3D = _To3D2[_PyBool, np.bool]
 type ToBoolND = _ToND2[_PyBool, np.bool]
 
-type ToInt = int | integer_co
-type ToInt1D = _To1D2[int, integer_co]
-type ToInt2D = _To2D2[int, integer_co]
-type ToInt3D = _To3D2[int, integer_co]
-type ToIntND = _ToND2[int, integer_co]
+type ToInt = int | to_integer
+type ToInt1D = _To1D2[int, to_integer]
+type ToInt2D = _To2D2[int, to_integer]
+type ToInt3D = _To3D2[int, to_integer]
+type ToIntND = _ToND2[int, to_integer]
 
 type ToFloat16 = f16_co
 type ToFloat16_1D = _To1D1[f16_co]
@@ -288,17 +290,17 @@ type ToFloat32_2D = _To2D1[f32_co]
 type ToFloat32_3D = _To3D1[f32_co]
 type ToFloat32_ND = _ToND1[f32_co]
 
-type ToFloat64 = py_float | f64_co
-type ToFloat64_1D = _To1D2[py_float, f64_co]
-type ToFloat64_2D = _To2D2[py_float, f64_co]
-type ToFloat64_3D = _To3D2[py_float, f64_co]
-type ToFloat64_ND = _ToND2[py_float, f64_co]
+type ToFloat64 = py_float | to_float64
+type ToFloat64_1D = _To1D2[py_float, to_float64]
+type ToFloat64_2D = _To2D2[py_float, to_float64]
+type ToFloat64_3D = _To3D2[py_float, to_float64]
+type ToFloat64_ND = _ToND2[py_float, to_float64]
 
-type ToFloat = py_float | floating_co
-type ToFloat1D = _To1D2[py_float, floating_co]
-type ToFloat2D = _To2D2[py_float, floating_co]
-type ToFloat3D = _To3D2[py_float, floating_co]
-type ToFloatND = _ToND2[py_float, floating_co]
+type ToFloat = py_float | to_floating
+type ToFloat1D = _To1D2[py_float, to_floating]
+type ToFloat2D = _To2D2[py_float, to_floating]
+type ToFloat3D = _To3D2[py_float, to_floating]
+type ToFloatND = _ToND2[py_float, to_floating]
 
 type ToComplex64 = c64_co
 type ToComplex64_1D = _To1D1[c64_co]
@@ -306,17 +308,17 @@ type ToComplex64_2D = _To2D1[c64_co]
 type ToComplex64_3D = _To3D1[c64_co]
 type ToComplex64_ND = _ToND1[c64_co]
 
-type ToComplex128 = py_complex | c128_co
-type ToComplex128_1D = _To1D2[py_complex, c128_co]
-type ToComplex128_2D = _To2D2[py_complex, c128_co]
-type ToComplex128_3D = _To3D2[py_complex, c128_co]
-type ToComplex128_ND = _ToND2[py_complex, c128_co]
+type ToComplex128 = py_complex | to_complex128
+type ToComplex128_1D = _To1D2[py_complex, to_complex128]
+type ToComplex128_2D = _To2D2[py_complex, to_complex128]
+type ToComplex128_3D = _To3D2[py_complex, to_complex128]
+type ToComplex128_ND = _ToND2[py_complex, to_complex128]
 
-type ToComplex = py_complex | complexfloating_co
-type ToComplex1D = _To1D2[py_complex, complexfloating_co]
-type ToComplex2D = _To2D2[py_complex, complexfloating_co]
-type ToComplex3D = _To3D2[py_complex, complexfloating_co]
-type ToComplexND = _ToND2[py_complex, complexfloating_co]
+type ToComplex = py_complex | to_complexfloating
+type ToComplex1D = _To1D2[py_complex, to_complexfloating]
+type ToComplex2D = _To2D2[py_complex, to_complexfloating]
+type ToComplex3D = _To3D2[py_complex, to_complexfloating]
+type ToComplexND = _ToND2[py_complex, to_complexfloating]
 
 # scalar- and array-likes, with "just" that scalar type
 
@@ -419,9 +421,9 @@ type ToBoolStrict1D = _ToStrict1D2[_PyBool, np.bool]
 type ToBoolStrict2D = _ToStrict2D2[_PyBool, np.bool]
 type ToBoolStrict3D = _ToStrict3D2[_PyBool, np.bool]
 
-type ToIntStrict1D = _ToStrict1D2[int, integer_co]
-type ToIntStrict2D = _ToStrict2D2[int, integer_co]
-type ToIntStrict3D = _ToStrict3D2[int, integer_co]
+type ToIntStrict1D = _ToStrict1D2[int, to_integer]
+type ToIntStrict2D = _ToStrict2D2[int, to_integer]
+type ToIntStrict3D = _ToStrict3D2[int, to_integer]
 
 type ToFloat16Strict1D = _ToStrict1D1[f16_co]
 type ToFloat16Strict2D = _ToStrict2D1[f16_co]
@@ -431,25 +433,25 @@ type ToFloat32Strict1D = _ToStrict1D1[f32_co]
 type ToFloat32Strict2D = _ToStrict2D1[f32_co]
 type ToFloat32Strict3D = _ToStrict3D1[f32_co]
 
-type ToFloat64Strict1D = _ToStrict1D2[py_float, f64_co]
-type ToFloat64Strict2D = _ToStrict2D2[py_float, f64_co]
-type ToFloat64Strict3D = _ToStrict3D2[py_float, f64_co]
+type ToFloat64Strict1D = _ToStrict1D2[py_float, to_float64]
+type ToFloat64Strict2D = _ToStrict2D2[py_float, to_float64]
+type ToFloat64Strict3D = _ToStrict3D2[py_float, to_float64]
 
-type ToFloatStrict1D = _ToStrict1D2[py_float, floating_co]
-type ToFloatStrict2D = _ToStrict2D2[py_float, floating_co]
-type ToFloatStrict3D = _ToStrict3D2[py_float, floating_co]
+type ToFloatStrict1D = _ToStrict1D2[py_float, to_floating]
+type ToFloatStrict2D = _ToStrict2D2[py_float, to_floating]
+type ToFloatStrict3D = _ToStrict3D2[py_float, to_floating]
 
 type ToComplex64Strict1D = _ToStrict1D1[c64_co]
 type ToComplex64Strict2D = _ToStrict2D1[c64_co]
 type ToComplex64Strict3D = _ToStrict3D1[c64_co]
 
-type ToComplex128Strict1D = _ToStrict1D2[py_complex, c128_co]
-type ToComplex128Strict2D = _ToStrict2D2[py_complex, c128_co]
-type ToComplex128Strict3D = _ToStrict3D2[py_complex, c128_co]
+type ToComplex128Strict1D = _ToStrict1D2[py_complex, to_complex128]
+type ToComplex128Strict2D = _ToStrict2D2[py_complex, to_complex128]
+type ToComplex128Strict3D = _ToStrict3D2[py_complex, to_complex128]
 
-type ToComplexStrict1D = _ToStrict1D2[py_complex, complexfloating_co]
-type ToComplexStrict2D = _ToStrict2D2[py_complex, complexfloating_co]
-type ToComplexStrict3D = _ToStrict3D2[py_complex, complexfloating_co]
+type ToComplexStrict1D = _ToStrict1D2[py_complex, to_complexfloating]
+type ToComplexStrict2D = _ToStrict2D2[py_complex, to_complexfloating]
+type ToComplexStrict3D = _ToStrict3D2[py_complex, to_complexfloating]
 
 # array-likes, with "just" that scalar type, and "strict" shape-types
 

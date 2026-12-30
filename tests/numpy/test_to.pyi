@@ -222,6 +222,25 @@ def sca_a0d() -> None:
     f8_co__f8_co: onp.ToFloat64 = f8_co_0d  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
     c16_co__c16_co: onp.ToComplex128 = c16_co_0d  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
 
+# scalar types
+
+def scalar_types() -> None:
+    i_co: _Sca_i_co
+    f_co: _Sca_f_co
+    c_co: _Sca_c_co
+    f8_co: _Sca_f8_co
+    c16_co: _Sca_c16_co
+
+    i_co__i_co: onp.to_integer = i_co
+    f_co__f_co: onp.to_floating = f_co
+    c_co__c_co: onp.to_complexfloating = c_co
+    f8_co__f8_co: onp.to_float64 = f8_co
+    c16_co__c16_co: onp.to_complex128 = c16_co
+
+    py__i_co: onp.to_integer = 1  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
+    py__f_co: onp.to_floating = 1.0  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
+    py__c_co: onp.to_complexfloating = 1j  # type: ignore[assignment]  # pyright: ignore[reportAssignmentType]
+
 # 1-d
 
 def a1d_sca() -> None:

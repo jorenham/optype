@@ -327,6 +327,24 @@ matrix-likes, and cuboid-likes, and the `To{}` aliases for "bare" scalar types.
     The `To[Just]{Float16,Float32,Complex64}*` and `ToJust[C]LongDouble*` type aliases
     were added in `optype 0.12.0`.
 
+## Scalar types
+
+The lowercase `to_*` aliases are the scalar types that can be safely cast to the type in
+the name. Unlike the `To*` aliases, they don't include the `builtins` types, so that they
+can be used as scalar type of an array, e.g. `onp.ArrayND[onp.to_float64]`.
+
+| `optype.numpy`       | `numpy`                                                                       |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `to_integer`         | <code>integer &#124; bool</code>                                              |
+| `to_floating`        | <code>floating &#124; integer &#124; bool</code>                              |
+| `to_complexfloating` | <code>number &#124; bool</code>                                               |
+| `to_float64`         | <code>float64 &#124; float32 &#124; float16 &#124; integer &#124; bool</code> |
+| `to_complex128`      | <code>complex128 &#124; complex64 &#124; to_float64</code>                    |
+
+!!! note
+
+    The `to_*` type aliases were added in `optype 0.21.0`.
+
 Source code: [`optype/numpy/_to.py`][CODE-NP-TO]
 
 [CODE-NP-TO]: https://github.com/jorenham/optype/blob/master/optype/numpy/_to.py
