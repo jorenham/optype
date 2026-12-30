@@ -333,16 +333,20 @@ The lowercase `to_*` aliases are the scalar types that can be safely cast to the
 the name. Unlike the `To*` aliases, they don't include the `builtins` types, so that they
 can be used as scalar type of an array, e.g. `onp.ArrayND[onp.to_float64]`.
 
-| `optype.numpy`       | `numpy`                                                                       |
-| -------------------- | ----------------------------------------------------------------------------- |
-| `to_integer`         | <code>integer &#124; bool</code>                                              |
-| `to_floating`        | <code>floating &#124; integer &#124; bool</code>                              |
-| `to_complexfloating` | <code>number &#124; bool</code>                                               |
-| `to_float16`         | <code>float16 &#124; int8 &#124; uint8 &#124; bool</code>                     |
-| `to_float32`         | <code>float32 &#124; int16 &#124; uint16 &#124; to_float16</code>             |
-| `to_float64`         | <code>float64 &#124; float32 &#124; float16 &#124; integer &#124; bool</code> |
-| `to_complex64`       | <code>complex64 &#124; to_float32</code>                                      |
-| `to_complex128`      | <code>complex128 &#124; complex64 &#124; to_float64</code>                    |
+```py
+type to_integer = integer | bool
+type to_floating = floating | integer | bool
+type to_complexfloating = number | bool
+
+type to_float16 = float16 | int8 | uint8 | bool
+type to_float32 = float32 | float16 | int16 | uint16 | int8 | uint8 | bool
+type to_float64 = float64 | float32 | float16 | integer | bool
+
+type to_complex64 = complex64 | to_float32
+type to_complex128 = complex128 | complex64 | to_float64
+```
+
+Here, `bool` is `numpy.bool`, and the other names are also those of `numpy`.
 
 !!! note
 

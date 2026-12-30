@@ -233,9 +233,13 @@ type to_complexfloating = npc.number | np.bool  # ruff: ignore[snake-case-type-a
 
 # promotion rules with safe casting mode
 type to_float16 = npc.floating16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
-type to_float32 = npc.floating32 | npc.integer16 | to_float16  # ruff: ignore[snake-case-type-alias]
+type to_float32 = (  # ruff: ignore[snake-case-type-alias]
+    npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool
+)
 type to_complex64 = npc.inexact32 | npc.number16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
-type to_float64 = npc.floating64 | npc.floating32 | npc.floating16 | to_integer  # ruff: ignore[snake-case-type-alias]
+type to_float64 = (  # ruff: ignore[snake-case-type-alias]
+    npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
+)
 type to_complex128 = npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
 
 ###
