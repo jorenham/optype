@@ -338,7 +338,10 @@ can be used as scalar type of an array, e.g. `onp.ArrayND[onp.to_float64]`.
 | `to_integer`         | <code>integer &#124; bool</code>                                              |
 | `to_floating`        | <code>floating &#124; integer &#124; bool</code>                              |
 | `to_complexfloating` | <code>number &#124; bool</code>                                               |
+| `to_float16`         | <code>float16 &#124; int8 &#124; uint8 &#124; bool</code>                     |
+| `to_float32`         | <code>float32 &#124; int16 &#124; uint16 &#124; to_float16</code>             |
 | `to_float64`         | <code>float64 &#124; float32 &#124; float16 &#124; integer &#124; bool</code> |
+| `to_complex64`       | <code>complex64 &#124; to_float32</code>                                      |
 | `to_complex128`      | <code>complex128 &#124; complex64 &#124; to_float64</code>                    |
 
 !!! note
