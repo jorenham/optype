@@ -75,11 +75,11 @@ extra = [
 ]
 doc = [
   # https://github.com/zensical/zensical/issues/735
-  "zensical==0.1.7",
-  "pygments==2.21.0",
+  "zensical==0.1.8",
+  "pygments==2.21.1",
 ]
 lint = [
-  "dprint-py==0.67.1.0",
+  "dprint-py==0.67.2.0",
   "ruff==0.17.8",
   "sp-repo-review[cli]==2026.8.14",
 ]
@@ -89,7 +89,7 @@ test = [
   "pytest>=9.2.0",
   "pytest-xdist>=3.9.0",
   "typing-extensions>=4.16.0",
-  "basedpyright==1.40.2",
+  "basedpyright==1.40.3",
   "mypy[faster-cache]==2.5.0",
 ]
 type = [
